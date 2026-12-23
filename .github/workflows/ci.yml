@@ -1,0 +1,29 @@
+name: macOS
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  local-build:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check toolchain
+        run: |
+          test "$(uname -m)" = arm64
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          rustup default stable
+          swiftc --version
+      - name: Test USB, network and XPC behavior without admin privileges
+        run: make test
+      - name: Build locally signed app and render both languages
+        run: |
+          make app preview
+          plutil -lint target/TetherLitePersonal.app/Contents/Info.plist
+          test -s target/preview/ko-dark-lost.png
+          test -s target/preview/en-light-lost.png

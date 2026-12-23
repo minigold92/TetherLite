@@ -1,0 +1,12 @@
+[package]
+name = "tetherlite"
+version = "0.4.0-beta.1"
+license = "MIT"
+description = "Android USB tethering for Apple silicon Macs"
+edition = "2024"
+publish = false
+
+[dependencies]
+libc = "=0.2.192"
+nusb = "=0.2.7"
+smoltcp = { version = "=0.12.0", default-features = false, features = ["std", "medium-ethernet", "proto-ipv4", "socket-dhcpv4", "socket-dns", "socket-tcp", "dns-max-server-count-3"] }

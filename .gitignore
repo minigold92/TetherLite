@@ -1,0 +1,17 @@
+.ops/
+/target/
+.DS_Store
+.impeccable/
+.env
+.env.*
+*.p12
+*.p8
+*.pem
+*.key
+*.cer
+*.mobileprovision
+*.provisionprofile
+*.log
+*.dmg
+*.app/
+core
